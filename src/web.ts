@@ -251,7 +251,7 @@ export class BarcodeScannerWeb
       return {
         camera: result.state,
       };
-    } catch (error) {
+    } catch {
       return {
         camera: 'prompt',
       };
@@ -265,7 +265,7 @@ export class BarcodeScannerWeb
       return {
         camera: 'granted',
       };
-    } catch (error) {
+    } catch {
       return {
         camera: 'denied',
       };
