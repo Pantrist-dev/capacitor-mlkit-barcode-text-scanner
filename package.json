@@ -73,7 +73,7 @@
     "patch-package": "8.0.1",
     "prettier": "3.4.2",
     "prettier-plugin-java": "2.9.7",
-    "rimraf": "6.1.2",
+    "rimraf": "6.1.4",
     "rollup": "4.62.3",
     "swiftlint": "2.0.0",
     "typescript": "5.9.3"
