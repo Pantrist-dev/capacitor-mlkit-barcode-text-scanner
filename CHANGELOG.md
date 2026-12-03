@@ -1,5 +1,16 @@
 # Changelog
 
+## [9.0.0](https://github.com/Pantrist-dev/capacitor-mlkit-barcode-text-scanner/compare/8.3.2...9.0.0) (2026-12-03)
+
+### ⚠ BREAKING CHANGES
+
+* **cap-9:** migrate to capacitor 9
+
+### Features
+
+* **cap-9:** migrate to capacitor 9 ([a448e7e](https://github.com/Pantrist-dev/capacitor-mlkit-barcode-text-scanner/commit/a448e7e1a30791a2e7f8fc39940fc6a447165a7a))
+* **ios:** support Swift Package Manager ([3b57539](https://github.com/Pantrist-dev/capacitor-mlkit-barcode-text-scanner/commit/3b5753936a88cce04d24af04f6575cac0305d823)), references [googlesamples/mlkit#821](https://github.com/Pantrist-dev/capacitor-mlkit-barcode-text-scanner/issues/821)
+
 ## [8.3.2](https://github.com/Pantrist-dev/capacitor-mlkit-barcode-text-scanner/compare/8.3.0...8.3.2) (2026-10-13)
 
 ### Bug Fixes
