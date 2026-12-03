@@ -66,7 +66,7 @@ npm install @pantrist/capacitor-mlkit-barcode-text-scanner
 npx cap sync
 ```
 
-**Attention**: This plugin **only supports CocoaPods** for iOS dependency management. Swift Package Manager (SPM) is not supported for the ML Kit SDK, see [this comment](https://github.com/googlesamples/mlkit/issues/180#issuecomment-1298964099). If you need SPM support and no text recognition, take a look at Capawesome's [Barcode Scanner plugin](https://capawesome.io/docs/sdks/capacitor/barcode-scanner/), which uses AVFoundation and Vision instead of ML Kit on iOS.
+On iOS, the plugin supports both **CocoaPods** and **Swift Package Manager (SPM)**. With SPM, read [Swift Package Manager](#swift-package-manager) below: it needs one extra step in Xcode.
 
 ### Android
 
@@ -106,15 +106,31 @@ This can be useful if you encounter dependency conflicts with other plugins in y
 
 #### Minimum Deployment Target
 
-Make sure to set the deployment target in your `ios/App/Podfile` to at least `15.5`:
+The minimum deployment target is iOS `16.0`, the same as Capacitor 9. With CocoaPods, set it in your `ios/App/Podfile`:
 
 ```ruby
-platform :ios, '15.5'
+platform :ios, '16.0'
 ```
+
+#### Swift Package Manager
+
+Google publishes ML Kit for iOS only as CocoaPods ([googlesamples/mlkit#821](https://github.com/googlesamples/mlkit/issues/821)). With SPM, this plugin uses [d-date/google-mlkit-swiftpm](https://github.com/d-date/google-mlkit-swiftpm), which repackages the official ML Kit binaries as XCFrameworks. The plugin sets the `-ObjC` linker flag ML Kit needs on its own.
+
+A Swift package cannot place resources at the top level of your app, and that is where ML Kit looks for the text recognition model. Add it to your app once:
+
+1. Open `ios/App/App.xcodeproj` in Xcode.
+2. Drag `node_modules/@pantrist/capacitor-mlkit-barcode-text-scanner/ios/Resources/LatinOCRResources.bundle` onto the `App` project. In the dialog, reference the files in place (do not copy them) and add them to the `App` target.
+3. Check that `LatinOCRResources.bundle` is listed in the `App` target under **Build Phases** → **Copy Bundle Resources**.
+
+Referencing the bundle in `node_modules` keeps the model in step with the plugin version when you update. Without it, text recognition crashes with `MLKTextRecognizerInternalErrorCreationFailure` and the reason `Invalid model path.`. Barcode scanning does not need the bundle.
+
+If you also use `@pantrist/capacitor-plugin-ml-kit-text-recognition`, add the bundle only once: both plugins ship the same file.
+
+With CocoaPods, nothing of this is needed: the ML Kit pods bring the model along.
 
 #### Text recognition
 
-Text recognition adds the `GoogleMLKit/TextRecognition` pod, which makes the app bundle larger. It is bundled with the app, so it works offline from the first scan.
+Text recognition adds ML Kit's Latin text recognition model to the app (`GoogleMLKit/TextRecognition` with CocoaPods, `LatinOCRResources.bundle` with SPM), which makes the app bundle larger. It is bundled with the app, so it works offline from the first scan.
 
 ### Usage Description
 

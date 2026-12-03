@@ -4,10 +4,25 @@ This is a comprehensive list of the breaking changes introduced in the major ver
 
 ## Versions
 
+- [Version 9.x.x](#version-9xx)
 - [Version 8.x.x](#version-8xx)
 - [Version 7.x.x](#version-7xx)
 - [Version 6.x.x](#version-6xx)
 - [Version 5.x.x](#version-5xx)
+
+## Version 9.x.x
+
+### Capacitor 9
+
+This plugin now supports **Capacitor 9**. The minimum Android SDK version is **26**, the minimum iOS version is **16.0**. Ensure your project meets these requirements before upgrading.
+
+### ML Kit 9
+
+On **iOS**, the plugin now uses ML Kit `9.0.0` (`GoogleMLKit/BarcodeScanning` and `GoogleMLKit/TextRecognition` `~> 9.0.0`). If your app pins other ML Kit pods, update them to `9.0.0` as well.
+
+### Swift Package Manager
+
+On **iOS**, the plugin now also supports Swift Package Manager. CocoaPods keeps working as before. If you switch your app to SPM, add `LatinOCRResources.bundle` to your app target as described in the [README](README.md#swift-package-manager), otherwise text recognition crashes.
 
 ## Version 8.x.x
 
